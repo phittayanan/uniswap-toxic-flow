@@ -1,0 +1,205 @@
+{
+  "span": "month",
+  "swaps": 156507,
+  "txs": 152076,
+  "binance_missing_seconds": {
+    "ETHUSDT": 0,
+    "USDCUSDT": 0
+  },
+  "groups": {
+    "bot": {
+      "swaps": 35367,
+      "share_swaps": 0.22597711284479288,
+      "volume_usdc": 718795459.8687999,
+      "share_volume": 0.2269462860337303,
+      "entries": 3747,
+      "eoas": 4114,
+      "fees_usdc": 359488.13877333025,
+      "fee_bps_vw": 5.00125778255398,
+      "zero_notional_swaps": 1,
+      "markout_bps_vw_0": -0.5578383237736193,
+      "markout_bps_mean_0": -1.167659039178225,
+      "markout_bps_median_0": -2.5605053450184903,
+      "lp_pnl_usdc_0": 319390.9733264004,
+      "markout_bps_vw_12": -1.1855710369998278,
+      "markout_bps_mean_12": -1.2676521178562996,
+      "markout_bps_median_12": -2.3777768656422738,
+      "lp_pnl_usdc_12": 274269.8308985882,
+      "markout_bps_vw_60": -1.7093687831713926,
+      "markout_bps_mean_60": -1.3324339085524721,
+      "markout_bps_median_60": -2.20067210251851,
+      "lp_pnl_usdc_60": 236619.4867148251,
+      "markout_bps_vw_300": -2.2332782976418715,
+      "markout_bps_mean_300": -0.9148399051964933,
+      "markout_bps_median_300": -2.3054046600311846,
+      "lp_pnl_usdc_300": 198961.10867648025
+    },
+    "retail": {
+      "swaps": 65745,
+      "share_swaps": 0.42007705725622496,
+      "volume_usdc": 407316218.747318,
+      "share_volume": 0.128602513854051,
+      "entries": 105,
+      "eoas": 43337,
+      "fees_usdc": 203807.18596006426,
+      "fee_bps_vw": 5.003659971774847,
+      "zero_notional_swaps": 0,
+      "markout_bps_vw_0": 5.3853380394011845,
+      "markout_bps_mean_0": -0.1049819224430955,
+      "markout_bps_median_0": -0.46319799714904825,
+      "lp_pnl_usdc_0": 423160.7386485629,
+      "markout_bps_vw_12": 5.044796071415849,
+      "markout_bps_mean_12": -0.1532718499140149,
+      "markout_bps_median_12": -0.4270592363207889,
+      "lp_pnl_usdc_12": 409289.91197610705,
+      "markout_bps_vw_60": 5.824770315497554,
+      "markout_bps_mean_60": -0.12410458514987074,
+      "markout_bps_median_60": -0.3707760375764118,
+      "lp_pnl_usdc_60": 441059.52795807295,
+      "markout_bps_vw_300": 6.136674831767493,
+      "markout_bps_mean_300": -0.211834575328018,
+      "markout_bps_median_300": -0.2688496558481243,
+      "lp_pnl_usdc_300": 453763.9047758012
+    },
+    "other": {
+      "swaps": 55395,
+      "share_swaps": 0.35394582989898216,
+      "volume_usdc": 2041137596.2275681,
+      "share_volume": 0.6444512001122189,
+      "entries": 68,
+      "eoas": 1042,
+      "fees_usdc": 1020232.8537549907,
+      "fee_bps_vw": 4.9983541317380356,
+      "zero_notional_swaps": 0,
+      "markout_bps_vw_0": -10.313763197279124,
+      "markout_bps_mean_0": -4.685142062423321,
+      "markout_bps_median_0": -5.636179132142549,
+      "lp_pnl_usdc_0": -1084948.1283004768,
+      "markout_bps_vw_12": -10.363645135514734,
+      "markout_bps_mean_12": -4.952059359927202,
+      "markout_bps_median_12": -5.331517125163415,
+      "lp_pnl_usdc_12": -1095129.7182510172,
+      "markout_bps_vw_60": -9.506400243033557,
+      "markout_bps_mean_60": -4.957692144770817,
+      "markout_bps_median_60": -4.616866082491527,
+      "lp_pnl_usdc_60": -920154.2403292779,
+      "markout_bps_vw_300": -9.981511655189227,
+      "markout_bps_mean_300": -5.099278704580722,
+      "markout_bps_median_300": -4.336318223980946,
+      "lp_pnl_usdc_300": -1017131.0169040489
+    }
+  },
+  "bot_without_sandwich_legs": {
+    "swaps": 34995,
+    "share_swaps": 0.2241329618599289,
+    "volume_usdc": 635904930.3483319,
+    "share_volume": 0.2061708714372309,
+    "entries": 3746,
+    "eoas": 4112,
+    "fees_usdc": 317960.77893542894,
+    "fee_bps_vw": 5.0001307390596645,
+    "zero_notional_swaps": 1,
+    "markout_bps_vw_0": -0.46992960139882184,
+    "markout_bps_mean_0": -1.139871633481797,
+    "markout_bps_median_0": -2.5633277288762732,
+    "lp_pnl_usdc_0": 288077.72389081516,
+    "markout_bps_vw_12": -1.2689064748130758,
+    "markout_bps_mean_12": -1.2321478104332366,
+    "markout_bps_median_12": -2.3765963833909005,
+    "lp_pnl_usdc_12": 237270.39058697328,
+    "markout_bps_vw_60": -1.8343488789115248,
+    "markout_bps_mean_60": -1.2921169999256905,
+    "markout_bps_median_60": -2.1962146483969196,
+    "lp_pnl_usdc_60": 201313.62932755155,
+    "markout_bps_vw_300": -2.335012193094792,
+    "markout_bps_mean_300": -0.8540509554630707,
+    "markout_bps_median_300": -2.3037306391230037,
+    "lp_pnl_usdc_300": 169476.20233418394
+  },
+  "sandwich_legs": 372,
+  "sensitivity": {
+    "threshold_5": {
+      "bot": {
+        "swaps": 29279,
+        "share_volume": 0.18602374862859009,
+        "markout_bps_vw_60": -1.1128988562412954
+      },
+      "retail": {
+        "swaps": 57910,
+        "share_volume": 0.10305672924431192,
+        "markout_bps_vw_60": 7.224720930044178
+      },
+      "other": {
+        "swaps": 69318,
+        "share_volume": 0.7109195221270981,
+        "markout_bps_vw_60": -8.865695950773677
+      }
+    },
+    "threshold_20": {
+      "bot": {
+        "swaps": 50072,
+        "share_volume": 0.4758569310078331,
+        "markout_bps_vw_60": -6.33320001468777
+      },
+      "retail": {
+        "swaps": 71880,
+        "share_volume": 0.15910952791760546,
+        "markout_bps_vw_60": 4.162529387838014
+      },
+      "other": {
+        "swaps": 34555,
+        "share_volume": 0.3650335410745616,
+        "markout_bps_vw_60": -9.352200321980922
+      }
+    }
+  },
+  "H1": {
+    "h": 60,
+    "bot_minus_retail_bps": -7.534139098668947,
+    "ci95": [
+      -14.916781999893272,
+      1.7961913614683178
+    ],
+    "pass": false,
+    "bootstrap": {
+      "B": 2000,
+      "block_hours": 24,
+      "rows": 720
+    }
+  },
+  "after_bot_swap": {
+    "all": -5.76526583697737,
+    "within_12s": {
+      "swaps": 26842,
+      "markout_bps_vw": -9.417193185992714,
+      "outside_markout_bps_vw": -4.569112642930262
+    },
+    "within_60s": {
+      "swaps": 82079,
+      "markout_bps_vw": -6.989040896607097,
+      "outside_markout_bps_vw": -3.7470656469967905
+    },
+    "within_300s": {
+      "swaps": 146764,
+      "markout_bps_vw": -5.814087101679566,
+      "outside_markout_bps_vw": -4.636601019495116
+    }
+  },
+  "top_entries_by_volume": {
+    "other:0xfbd4cdb413e45a52e2c8312f670e9ce67e794c37": 580087857.228912,
+    "other:0x51c72848c68a965f66fa7a88855f9f7784502a7f": 516368595.495113,
+    "other:0xa69babef1ca67a37ffaf7a485dfff3382056e78c": 387825366.649611,
+    "bot:0xd4bc53434c5e12cb41381a556c3c47e1a86e80e3": 214997144.643408,
+    "other:0x3708f5c9533557b1633c7a255ed385348488aeae": 135809599.696464,
+    "retail:0x66a9893cc07d91d95644aedd05d03f95e1dba8af": 132371850.231875,
+    "bot:0x5dc62cea20b0e7c3607adcc61a885ff9369dbc60": 124287964.512478,
+    "other:0x55023e3a21141eeb7c53880a7c3c9ac79eea7825": 121018214.671507,
+    "bot:0x1f2f10d1c40777ae1da742455c65828ff36df387": 67394102.076242,
+    "bot:0x50d3865a63d52c0a54e4679949647ea752107390": 36852416.698166,
+    "retail:0xa69babef1ca67a37ffaf7a485dfff3382056e78c": 35537594.571129,
+    "retail:0x111111125421ca6dc452d289314280a0f8842a65": 21084420.433132,
+    "retail:0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2": 19409958.476243,
+    "bot:0xe9c5118cc92cb5d141d0522097fe62749a936df8": 19391008.401043,
+    "retail:0x00000047bb99ea4d791bb749d970de71ee0b1a34": 13839512.268013
+  }
+}

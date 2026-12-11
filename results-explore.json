@@ -1,0 +1,140 @@
+{
+  "horizon_s": 60,
+  "other_top_entries": [
+    {
+      "entry": "0xfbd4cdb413e45a52e2c8312f670e9ce67e794c37",
+      "swaps": 9886,
+      "eoas_in_other": 17,
+      "senders_all_groups": 18,
+      "share_month_volume": 0.1831519425503827,
+      "top_eoa_share_of_entry": 0.8894684555813551,
+      "markout_bps_vw": -12.21965285695765
+    },
+    {
+      "entry": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
+      "swaps": 7050,
+      "eoas_in_other": 32,
+      "senders_all_groups": 41,
+      "share_month_volume": 0.16303377179574777,
+      "top_eoa_share_of_entry": 0.04754084160105614,
+      "markout_bps_vw": -13.078411180108128
+    },
+    {
+      "entry": "0xa69babef1ca67a37ffaf7a485dfff3382056e78c",
+      "swaps": 8626,
+      "eoas_in_other": 119,
+      "senders_all_groups": 223,
+      "share_month_volume": 0.12244864012756036,
+      "top_eoa_share_of_entry": 0.11234647368301715,
+      "markout_bps_vw": -10.144607974913704
+    },
+    {
+      "entry": "0x3708f5c9533557b1633c7a255ed385348488aeae",
+      "swaps": 4608,
+      "eoas_in_other": 116,
+      "senders_all_groups": 134,
+      "share_month_volume": 0.042879353000457046,
+      "top_eoa_share_of_entry": 0.01593750942419835,
+      "markout_bps_vw": -6.89120726966872
+    },
+    {
+      "entry": "0x55023e3a21141eeb7c53880a7c3c9ac79eea7825",
+      "swaps": 2169,
+      "eoas_in_other": 7,
+      "senders_all_groups": 11,
+      "share_month_volume": 0.03820924852133076,
+      "top_eoa_share_of_entry": 0.8438523067543888,
+      "markout_bps_vw": -7.937719818598375
+    },
+    {
+      "entry": "0x817648d73fd85c802cfde8a29eba9f68b783ca60",
+      "swaps": 369,
+      "eoas_in_other": 8,
+      "senders_all_groups": 17,
+      "share_month_volume": 0.014798029506955414,
+      "top_eoa_share_of_entry": 0.3572546573651668,
+      "markout_bps_vw": -4.200120265691905
+    },
+    {
+      "entry": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "swaps": 2575,
+      "eoas_in_other": 15,
+      "senders_all_groups": 23,
+      "share_month_volume": 0.014256054117258396,
+      "top_eoa_share_of_entry": 0.2518819579506544,
+      "markout_bps_vw": 4.985040641743407
+    },
+    {
+      "entry": "0xeff6cb8b614999d130e537751ee99724d01aa167",
+      "swaps": 534,
+      "eoas_in_other": 24,
+      "senders_all_groups": 72,
+      "share_month_volume": 0.012476560642281073,
+      "top_eoa_share_of_entry": 0.25588815148477545,
+      "markout_bps_vw": -11.275128199190537
+    },
+    {
+      "entry": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+      "swaps": 8571,
+      "eoas_in_other": 441,
+      "senders_all_groups": 19158,
+      "share_month_volume": 0.01245517619165259,
+      "top_eoa_share_of_entry": 0.07454949482447933,
+      "markout_bps_vw": 3.2103610592472744
+    },
+    {
+      "entry": "0xd7852e139a7097e119623de0751ae53a61efb442",
+      "swaps": 252,
+      "eoas_in_other": 25,
+      "senders_all_groups": 118,
+      "share_month_volume": 0.005159512938851808,
+      "top_eoa_share_of_entry": 0.23931988225403544,
+      "markout_bps_vw": 7.921711704946254
+    }
+  ],
+  "other_top3": {
+    "share_month_volume": 0.46863435447369073,
+    "markout_bps_vw": -11.976222527028382
+  },
+  "other_rest": {
+    "share_month_volume": 0.175816845638528,
+    "markout_bps_vw": -2.923165470955433
+  },
+  "retail_by_size": [
+    {
+      "usdc_from": 0,
+      "usdc_to": 1000.0,
+      "swaps": 42422,
+      "share_retail_volume": 0.022401749650223277,
+      "markout_bps_vw": -0.29052665583372017
+    },
+    {
+      "usdc_from": 1000.0,
+      "usdc_to": 10000.0,
+      "swaps": 15757,
+      "share_retail_volume": 0.13083215921667712,
+      "markout_bps_vw": -0.12532711511611103
+    },
+    {
+      "usdc_from": 10000.0,
+      "usdc_to": 100000.0,
+      "swaps": 6933,
+      "share_retail_volume": 0.4860260697228902,
+      "markout_bps_vw": 0.9534601405755845
+    },
+    {
+      "usdc_from": 100000.0,
+      "usdc_to": 1000000.0,
+      "swaps": 630,
+      "share_retail_volume": 0.3449445703919472,
+      "markout_bps_vw": 11.106550678944194
+    },
+    {
+      "usdc_from": 1000000.0,
+      "usdc_to": null,
+      "swaps": 3,
+      "share_retail_volume": 0.015795451018262116,
+      "markout_bps_vw": 98.32733480958865
+    }
+  ]
+}
