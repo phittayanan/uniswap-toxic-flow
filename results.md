@@ -142,6 +142,127 @@ Reported beside H1, deciding nothing:
   - No intra-block ordering, no dynamic (v4) fees.
   - "Bot" means private entry contract, not a verified identity.
 
+## Post-hoc checks (added after the verdict)
+
+**These checks were not in [`plan.md`](plan.md).** They were designed on 2026-12-14, after the
+verdict above was read. They do not change the frozen verdict, which stays **no edge**, and
+`results-part2.json` is untouched.
+
+- Code: [`posthoc.py`](posthoc.py), which imports `lp.py` and `common.py` unchanged, and
+  [`fetch_basefee.py`](fetch_basefee.py).
+- Output: [`results-posthoc.json`](results-posthoc.json).
+- Data: June 2025 only. The base fees are for blocks 22,606,143 to 22,820,674.
+
+**HEAD control, run first.** `posthoc.py` rebuilds the real rule and the 200 frozen placebos
+from the same seed. If they do not reproduce `results-part2.json`, it stops before running
+anything else. They reproduced it exactly:
+
+- 37,705 real triggers in June.
+- The real rule beats 86.5% of the 200 placebos.
+- pull 60 s costs $133,610 of gas against a $6,251 gross gain (21.4×).
+
+A full re-run of `lp.py` also gave a JSON file identical to `results-part2.json`.
+
+### 1. A placebo matched on time out of the pool
+
+**Why.** The frozen placebo keeps each hour's trigger count but places the triggers at random
+swaps. Real bot swaps cluster in time, so the random triggers may keep the LP out of the pool for
+a different share of swaps.
+
+**Design.**
+
+- Each draw shifts all real June trigger times by one random offset, circularly within June.
+  The offset is between 1 and 29 days.
+- Each shifted time goes to the first June swap at or after it.
+- 200 draws, seed 20251214. The offsets drawn ran from 1.03 to 28.94 days.
+- Pre-June triggers are left out of these placebos. In the real rule they affect at most the
+  first 300 s of June.
+
+| column | skipped: real | skipped: frozen placebo (median) | skipped: shift placebo (median) | real beats frozen placebo | real beats shift placebo |
+|---|---:|---:|---:|---:|---:|
+| pull 12 s | 18.1% | 19.9% | 11.4% | 81.0% | 100.0% |
+| pull 60 s | 54.8% | 58.8% | 45.2% | 86.5% | 99.5% |
+| pull 300 s | 94.8% | 96.1% | 92.6% | 21.5% | 91.0% |
+| widen 12 s | 18.1% | 19.9% | 11.4% | 81.0% | 100.0% |
+| widen 60 s | 54.8% | 58.8% | 45.2% | 86.5% | 99.5% |
+| widen 300 s | 94.8% | 96.1% | 92.6% | 21.5% | 91.0% |
+
+The pull and widen columns share their triggers, so their shares match. The beat shares compare
+each column's mean Δ per hour.
+
+**On the frozen statistic, the best column's mean Δ:**
+
+| placebo | median | 95th pct | real (8.68 $/h) beats |
+|---|---:|---:|---:|
+| frozen (random swaps in the hour) | 5.71 | 9.54 | **86.5%** |
+| shift (real times, moved by an offset) | 5.41 | 7.57 | 99.5% |
+
+**Read with care. The shift placebo does not match time out of the pool. It is out less than
+the real rule.**
+
+- At 12 s and 60 s it skips 7 to 10 points fewer swaps than the real rule. At 300 s it skips
+  2 points fewer.
+- **The cause.** The 37,705 real triggers sit in 28,561 blocks. When the times are shifted, the
+  triggers land on 23,022 to 23,721 swaps. Busy stretches are moved onto quieter ones, where one
+  later swap collects several triggers. Real bot swaps arrive when swaps are dense, and a time
+  shift cannot keep that.
+- **Effect on the 99.5%.** Part of that figure comes from the placebo sitting out less in a
+  month where any time out beats the passive LP. That is the same "be out more" effect the plan
+  guarded against, now working in the other direction.
+- **The frozen placebo misses in the opposite direction.** It is out about 1 to 4 points more
+  than the real rule, which makes it the harder bar.
+- **The real rule lies between two imperfect bars:** 86.5% against one that sits out more, and
+  99.5% against one that sits out less. Neither bar settles the question.
+- **pull 300 s is the closest match:** 92.6% against 94.8% skipped. There the real rule beats
+  91% of the shift placebos, against 21.5% of the frozen ones.
+- A placebo that matched both clustering and swap density would be a new design. It would
+  belong in a frozen plan on a fresh month, not here.
+
+### 2. Gas at base fee only, one action per block
+
+**Why.** `lp.py` prices every opening trigger at the block's median `gasPrice` (priority fee
+included). It counts each trigger separately, even when one block holds several.
+
+**Design.**
+
+- One pull and re-add pair per block that opens a window, at 400k gas.
+- Priced at that block's `baseFeePerGas`, with no priority fee.
+- ETH is valued at the same `m0` as in `lp.py`.
+- June's median base fee in these blocks was 1.22 gwei. The median `gasPrice` of June's swaps
+  was 2.68 gwei.
+
+| column | gross gain at ℓ ($) | actions: frozen / one per block | gas: frozen ($) | gas: one per block ($) | gas: base fee + one per block ($) | ratio: frozen | ratio: one per block | ratio: base fee + one per block |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| pull 12 s | 4,919 | 28,344 / 22,857 | 276,626 | 241,867 | 48,121 | 56.2× | 49.2× | 9.78× |
+| pull 60 s | 6,251 | 14,140 / 12,328 | 133,610 | 121,791 | 24,431 | 21.4× | 19.5× | 3.91× |
+| pull 300 s | 4,079 | 1,460 / 1,331 | 11,203 | 10,438 | 2,490 | 2.75× | 2.56× | **0.61×** |
+| widen 12 s | 2,460 | 28,344 / 22,857 | 276,626 | 241,867 | 48,121 | 112.5× | 98.3× | 19.6× |
+| widen 60 s | 3,126 | 14,140 / 12,328 | 133,610 | 121,791 | 24,431 | 42.7× | 39.0× | 7.82× |
+| widen 300 s | 2,039 | 1,460 / 1,331 | 11,203 | 10,438 | 2,490 | 5.49× | 5.12× | 1.22× |
+
+**What drives the change.**
+
+- Counting one action per block cuts the gas bill by only 7 to 13%.
+- Dropping the priority fee cuts it about 5×. The frozen hurdle was mostly the priority fees
+  that the swappers paid, and an LP that is not racing anyone need not pay them.
+- Pricing at the next block's base fee, when the pull would land, changes the ratios by under
+  2%. For example, pull 60 s goes to 3.96× and pull 300 s to 0.62×.
+
+**What it means.** At base fee, pull 300 s covers its gas at `ℓ`, and every other column still
+does not. The gain it pays for is the one the frozen placebos match or beat: 21.5% for that
+column.
+
+**Taken together.** Neither check is a test, and neither one turns the verdict.
+- The trigger may carry some information about timing beyond its hourly count. Check 1 cannot
+  separate that from the time-out effect.
+- Base-fee pricing is a lower bound on gas. It assumes the pull lands without paying for
+  inclusion, which a real LP would not always get.
+
+```bash
+PYTHONPATH=src:docs/research/dex-toxic-flow python docs/research/dex-toxic-flow/fetch_basefee.py
+PYTHONPATH=src python docs/research/dex-toxic-flow/posthoc.py --out docs/research/dex-toxic-flow/results-posthoc.json
+```
+
 ## Reproduce
 
 ```bash
