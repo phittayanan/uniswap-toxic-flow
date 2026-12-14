@@ -22,7 +22,8 @@ Files: [`results-part1.json`](results-part1.json), [`results-part2.json`](result
 [`results-explore.json`](results-explore.json); code in this folder (`fetch.py`, `common.py`,
 `study.py`, `lp.py`, `explore.py`, `test_toxic.py`).
 
-Sign convention: markout is the LP's PnL after the fee, in bps of the swap's USDC notional.
+Sign convention: markout is the LP's PnL **before** the fee (adverse selection only), in bps of
+the swap's USDC notional. The LP's net PnL is markout + fee (about +5 bps).
 **Negative is bad for the LP** (the swapper was informed); `−5 bps` means the price move
 cancelled the 5 bps fee and the LP broke even.
 
