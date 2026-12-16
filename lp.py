@@ -83,7 +83,7 @@ class Book:
 
 
 def spa_mean(d, counts):
-    """Hansen's SPA on the mean of the columns of `d` (rows x k), the repo's `_Spa.result()`
+    """Hansen's SPA on the mean of the columns of `d` (rows x k), `stats._Spa.result()`
     lines with the mean in place of the Sharpe."""
     T = d.shape[0]
     obs = d.mean(axis=0)

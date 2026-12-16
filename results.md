@@ -2,9 +2,8 @@
 
 Uniswap v3 USDC/WETH 0.05% (`0x88e6…5640`), June 2025 (156,507 swaps in 152,076 transactions),
 priced against Binance 1 s `ETHUSDT / USDCUSDT` (no missing seconds). Every rule below was frozen
-in [`plan.md`](plan.md) (commit `1f45b484b`) before any data was downloaded; the warm-up week was
-used only to debug the code and no number from it is reported. The month predates 2025-08-01,
-so the repo's `Holdout` is untouched, and nothing here is evidence about the BTC perp work.
+in [`plan.md`](plan.md) before any data was downloaded (see the README on where that is recorded);
+the warm-up week was used only to debug the code and no number from it is reported.
 
 **Bottom line.**
 
@@ -98,7 +97,7 @@ Reported beside H1, deciding nothing:
 |---|---|
 | Positive control (planted look-ahead), run first | SPA p = 0.001: **rejects**, so the test has power |
 | Real rule, Hansen SPA on mean Δ | p = 0.002 (best column: pull 60 s) |
-| Real rule, repo `_Spa` on Sharpe Δ (deciding nothing) | p = 0.023 |
+| Real rule, SPA on Sharpe Δ (`stats._Spa`, deciding nothing) | p = 0.023 |
 | Retail-trigger control | SPA p < 0.001: **also rejects** |
 | Random-trigger placebos (200, same count per hour) | best Δ: median 5.71, 95th pct 9.54 $/h; real 8.68 beats **86.5%** |
 | SPA rejection rate over the placebos (measured size) | **100%** |

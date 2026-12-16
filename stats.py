@@ -1,12 +1,10 @@
-"""The two bootstrap pieces the study uses, copied unchanged from the private research library it
-was first run in (`btcperp.statistic`), so this repository runs on its own and reproduces the
-same seeded draws.
+"""The two bootstrap pieces the study uses, copied from the private research library it was first
+run in (`btcperp.statistic`), so this repository runs on its own and reproduces the same seeded
+draws. The code is unchanged; comments that only made sense in that library were shortened.
 
 - `_counts`: stationary bootstrap (Politis-Romano 1994), yielded as per-row counts.
 - `_Spa`: Hansen's SPA on the difference of annualised Sharpes against one benchmark leg.
   `lp.py` reports it beside its own SPA on the mean, deciding nothing.
-
-Comments that cite ADRs or issue numbers refer to that library's own records.
 """
 
 import numpy as np
@@ -14,8 +12,7 @@ import numpy as np
 DEGENERATE = 1e-6
 
 # ------------------------------------------------------------------ the bootstrap ---------------
-#: Resamples per chunk. Memory, not statistics: a chunk handed on is `(chunk, rows)` float64, and
-#: 250 keeps that inside a few hundred MB on the deciding grid's 42,819 rows.
+#: Resamples per chunk. Memory, not statistics.
 _CHUNK = 250
 
 
@@ -23,18 +20,13 @@ def _counts(rows, block, draws, rng, chunk=_CHUNK):
     """Stationary bootstrap (Politis-Romano 1994), yielded as **counts** rather than indices.
 
     A resample's mean and variance depend only on how many times each row was drawn, so the whole
-    bootstrap collapses to one matrix multiply per chunk. That is what makes the deciding grid
-    (tens of thousands of rows at B = 2,000) affordable at all.
+    bootstrap collapses to one matrix multiply per chunk.
     """
     p, ar = 1.0 / block, np.arange(rows)
     for lo in range(0, draws, chunk):
         b = min(chunk, draws - lo)
-        # One resample at a time, in the generator's own order (#664): a chunk's block starts are
-        # all drawn before its first block offset, as they were when each was one `(b, rows)`
-        # call, and a call for `(b, rows)` values takes them row after row. The counts are the
-        # same counts (`tests/test_streamed_counts.py`); what is alive at once is the chunk
-        # handed on, its starts as bool, and one resample's working arrays — not six `(b, rows)`
-        # int64 arrays, which on a 1-minute pair's whole `Compared span` is more than the machine.
+        # One resample at a time, in the generator's own order: all of a chunk's block starts are
+        # drawn before its block offsets.
         u = np.empty((b, rows), dtype=bool)
         for i in range(b):
             u[i] = rng.random(rows) < p
@@ -49,12 +41,6 @@ def _counts(rows, block, draws, rng, chunk=_CHUNK):
         yield c
         # Not held while the next chunk is drawn: the caller's reference is the only one left.
         del c
-
-
-# ------------------------------------------------------------------ counts reused across rows ----
-#: The run's store while a caller holds `reused_counts()`, and `None` everywhere else — the default,
-#: under which `_spa_curve` draws its own counts exactly as it always has.
-_STORE = None
 
 
 def _sharpes(counts, centred, squared, mu, ann):
@@ -91,41 +77,19 @@ def _excess(columns, leg, ann):
 
 def retained(columns, leg, ann):
     """Guard (a) as a mask: which columns **have a Sharpe at all**, measured against the
-    benchmark's own dispersion.
-
-    ADR-0006 says a degenerate column leaves the matrix *before anything is computed*, and that is
-    every reader of the matrix, not only the bootstrap: an idle-cash line whose sample standard
-    deviation is 1e-19 rather than exactly 0 has a finite, enormous Sharpe and a meaningless
-    skew and kurtosis, and it voids DSR as surely as it decides the SPA. `std > 0` is not the
-    test — the scale relative to the benchmark is.
+    benchmark's own dispersion. A column whose standard deviation is
+    below `DEGENERATE` x the benchmark\'s has no usable Sharpe and leaves before anything is computed.
     """
     m, b, obs = _excess(columns, leg, ann)
     return np.isfinite(obs) & (m.std(axis=0, ddof=1) > DEGENERATE * b.std(ddof=1))
 
 
 class GateResult:
-    """One gate at one block length.
+    """One SPA answer.
 
-    `p is None` means **no p-value exists**, and `reason` says which of the two guards produced
-    that — ADR-0006 keeps them as *"two conditions, not one"* and a matrix of never-trades columns
-    is a guard (a) event, not a replica. `None` is never "not computed", and never `p = 1.0`.
-
-    `replica_columns` is the fact the first draft of this module threw away: guard (b) excludes a
-    replica **per column**, because its `0/0` would otherwise reach the max and decide the family.
-    Where other columns survive, the gate still returns a p-value computed on them — and the
-    excluded column left no trace at all. It is counted here for the same reason guard (a)'s drop
-    is counted on the `trial`: a column that leaves the matrix is a fact about the run.
-
-    `selected` is the column the best-of picked — the name at `z.max()`, which is the whole of
-    what Hansen's statistic is a statement about. It is on the row because ADR-0009 test 7 asks a
-    question no other field can answer: *a family whose selected column is `ruined` comes back
-    `ruled out`*. Without it a caller would have to guess which column carried the verdict, and a
-    guess is exactly what that rule cannot be built on. `None` where no p-value exists.
-
-    `om` is each live column's bootstrap dispersion, `{column: om}` — what its `z` was divided by.
-    `z_max` is the selected column's alone, so a row whose own column was not selected cannot read
-    its own `om` off it; `trial.py` writes that one onto the row (#380). **A disclosure**: nothing
-    that decides reads it. `None` on a gate (`_bind()`), and where no p-value exists.
+    `p is None` means no p-value exists, and `reason` says which guard produced that:
+    "all degenerate" (no column has a Sharpe) or "replica" (every column tracks the benchmark).
+    `selected` is the column at `z.max()`; `om` is each live column's bootstrap dispersion.
     """
     __slots__ = ("p", "replica", "reason", "trimmed", "dropped", "replica_columns",
                  "z_max", "trimming_threshold", "selected", "members", "bound_by", "om")
@@ -137,11 +101,8 @@ class GateResult:
         self.dropped = list(dropped)
         self.replica_columns = (dict(replica_columns) if isinstance(replica_columns, dict)
                                 else list(replica_columns))
-        #: On a gate: each member's own `GateResult`, and the members whose `p` is the gate's —
-        #: more than one on a tie. `None` on a member's result, which is one SPA problem.
         self.members, self.bound_by = members, bound_by
-        #: True only when the **whole matrix** is a replica — ADR-0006's guard (b) is a statement
-        #: about a matrix. A replica sitting beside real columns is in `replica_columns`.
+        #: True only when the whole matrix is a replica.
         self.replica = reason == "replica"
         self.z_max, self.trimming_threshold = z_max, trimming_threshold
 
@@ -149,10 +110,7 @@ class GateResult:
 
 
 class _Spa:
-    """One SPA problem: a family's columns for **one** gate against **that gate's** benchmark leg.
-
-    It is constructed only from `Matrix.gate()`, which is why it cannot be given a crossed pair.
-    """
+    """One SPA problem: the columns' annualised Sharpes against one benchmark leg."""
     __slots__ = ("ann", "names", "rows", "obs", "kept", "dropped", "all_degenerate",
                  "mu", "mu_b", "centred", "bench", "squared", "bench_squared",
                  "draws", "bench_draws", "keep", "once", "bench_kept")
@@ -166,8 +124,7 @@ class _Spa:
         self.rows = m.shape[0]
         self.all_degenerate = not keep.any()
         self.draws, self.bench_draws = [], []
-        #: #754, both `None` unless `_spa_curves` sets them: the column products this problem
-        #: shares with the gate's other members, and its leg's draws where they exist already.
+        #: Caches for sharing work across problems; `None` here.
         self.keep, self.once, self.bench_kept = keep, None, None
         if self.all_degenerate:
             self.obs = obs[:0]
@@ -198,8 +155,7 @@ class _Spa:
 
         **Guard (a) and guard (b) are reported apart.** A matrix in which every column has no
         Sharpe is `"all degenerate"`; a matrix in which every surviving column tracks the
-        benchmark is `"replica"`. Both return no p-value, and ADR-0006 keeps them as two
-        conditions, so the row keeps them as two reasons.
+        benchmark is `"replica"`. Both return no p-value, as two separate reasons.
         """
         if self.all_degenerate:
             return GateResult(None, "all degenerate", 0, self.dropped, [], None, None)
@@ -215,9 +171,8 @@ class _Spa:
         # writes the trimming statistic as `sqrt(T)*f/w` with the sqrt(T) explicit, so `w` is the
         # long-run SD of the per-row difference; here the statistic is already an annualised Sharpe
         # difference and `om` is the bootstrap dispersion **of that statistic**, which is the same
-        # quantity — `sqrt(T)*f/w == f/(w/sqrt(T))`. Dividing by `om/sqrt(T)` instead inflates z by
-        # another sqrt(T) — 42.9x on the deciding grid — and made the threshold that much too
-        # aggressive in an early draft. `z_max` is on the row so ADR-0006 test 5 can measure it.
+        # quantity — `sqrt(T)*f/w == f/(w/sqrt(T))`. Dividing by `om/sqrt(T)` instead would inflate
+        # z by another sqrt(T) and make the trimming threshold far too aggressive.
         z = obs / om
         threshold = -np.sqrt(2 * np.log(np.log(self.rows)))
         keep = z >= threshold

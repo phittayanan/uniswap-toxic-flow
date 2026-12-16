@@ -7,7 +7,7 @@ beats one that stays in.
 **Answer: not by the declared tests.** Bot flow marks out 7.5 bps worse than retail at 60 s, but
 the 95% interval is [−14.9, +1.8] bps. Stepping aside after a bot swap beats a passive LP, but so
 does stepping aside at random: the real trigger beats 86.5% of 200 random placebos, short of the
-95% required. The gas to act on it costs far more than it saves.
+95% required. At the plan's gas pricing, acting on it costs far more than it gains.
 
 ## Question
 
@@ -80,7 +80,8 @@ Every rule was frozen in [`plan.md`](plan.md) before any data was downloaded.
   rule that is out of the pool part of the time beats it. Random and retail triggers do too. The
   SPA's rejection rate over the placebos was 100%, not 5%.
 - **Gas.** Pulling for 60 s takes 14,140 pull-and-re-add pairs costing $133,610 against a
-  $6,251 gross gain at the study's LP size.
+  $6,251 gross gain at the study's LP size. Post-hoc, at base fee only, pulling for 300 s would
+  cover its gas (0.61×), but its gain is one the random placebos match or beat.
 
 Post-hoc checks added after the verdict (a time-shifted placebo, and gas at base fee only) do not
 change it. Full numbers, tables and limits: [`results.md`](results.md) and the `results-*.json`
@@ -98,7 +99,7 @@ files.
 ## Run it
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt          # Python 3.9+, the versions the results were made with
 python fetch.py                          # Binance zips, pool logs, tx senders into data/
 python study.py   --out results-part1.json
 python lp.py      --out results-part2.json
@@ -108,7 +109,9 @@ python posthoc.py --out results-posthoc.json
 python -m pytest -q test_toxic.py        # synthetic checks, no data needed
 ```
 
-`fetch.py` uses a free public RPC by default (`--rpc` to change it); no API key is needed. Seeds
+`fetch.py` uses a free public archive RPC by default; pass `--rpc` for another Ethereum archive
+node if it refuses or rate-limits. No API key is needed. The download is about 265 `eth_getLogs`
+calls and over 1,500 batches of 100 transaction lookups. Seeds
 are fixed in the scripts, and the raw data in `data/` is not committed.
 
 ## Files
@@ -124,9 +127,10 @@ are fixed in the scripts, and the raw data in `data/` is not committed.
 | `stats.py` | stationary bootstrap and SPA |
 | `test_toxic.py` | synthetic tests of the accounting, labels and trigger windows |
 
-`plan.md` and `results.md` were first written inside a larger private research repository. Their
-mentions of its `Holdout` rule, `CONTEXT.md`, its commit hashes and its BTC work refer to that
-repository and do not apply here.
+`plan.md` was first written inside a larger private research repository and is kept here
+unchanged. Its mentions of that repository's `Holdout` rule, `CONTEXT.md`, `btcperp.statistic`
+and BTC work do not apply here; `btcperp.statistic` is `stats.py`. The commit that froze the
+plan, made before any code or results, is in that repository's history, which is not public.
 
 ## How it was built
 
