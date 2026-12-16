@@ -1,6 +1,6 @@
 """Synthetic checks of the accounting, the labels and the trigger windows. No downloaded data.
 
-    PYTHONPATH=src .venv/bin/python -m pytest -q docs/research/dex-toxic-flow/test_toxic.py
+    python -m pytest -q test_toxic.py
 """
 import os
 import sys
@@ -11,7 +11,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C  # noqa: E402
 import lp  # noqa: E402
-from btcperp.statistic import _counts  # noqa: E402
+from stats import _counts  # noqa: E402
 
 
 class FlatPrice:

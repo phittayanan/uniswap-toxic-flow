@@ -5,7 +5,7 @@ nothing here changes a verdict. It asks two questions the frozen labels raised:
    more than 10 swaps) holds most volume and the worst markout. Split it by entry.
 2. Why is retail's volume-weighted markout far above its per-swap mean? Split retail by size.
 
-    PYTHONPATH=src .venv/bin/python docs/research/dex-toxic-flow/explore.py [--out FILE]
+    python explore.py [--out FILE]
 """
 import argparse
 import json

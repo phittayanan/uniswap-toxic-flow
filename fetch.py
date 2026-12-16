@@ -1,6 +1,6 @@
 """Download the study's raw data into `data/` (git-ignored). Resumable: re-run to continue.
 
-    python3 docs/research/dex-toxic-flow/fetch.py [--data DIR] [--rpc URL]
+    python fetch.py [--data DIR] [--rpc URL]
 
 1. `Swap` logs of the Uniswap v3 USDC/WETH 0.05% pool over blocks [22556133, 22820674)
    (2025-05-25 → 2025-07-01 UTC), 1,000 blocks per call, one JSON-lines file per chunk.

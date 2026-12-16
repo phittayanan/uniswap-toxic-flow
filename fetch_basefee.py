@@ -1,10 +1,10 @@
 """Post-hoc data for `posthoc.py` check 2 (not in plan.md): `baseFeePerGas` of every block that
 holds a real Part 2 trigger in June 2025, and of the block after it.
 
-    PYTHONPATH=src python docs/research/dex-toxic-flow/fetch_basefee.py [--rpc URL]
+    python fetch_basefee.py [--rpc URL]
 
 Writes `data/basefee.jsonl` (git-ignored), one {"block", "baseFeePerGas"} per line. Resumable.
-Every block asked for lies in [22606143, 22820674], June 2025, before the repo's `Holdout`.
+Every block asked for lies in [22606143, 22820674], June 2025.
 """
 import argparse
 import json

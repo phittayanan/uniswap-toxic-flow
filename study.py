@@ -1,6 +1,6 @@
 """Part 1 — who is toxic (plan.md). Labels the scored month's flow and measures LP markout per group.
 
-    PYTHONPATH=src .venv/bin/python docs/research/dex-toxic-flow/study.py [--span warmup|month] [--out FILE]
+    python study.py [--span warmup|month] [--out FILE]
 
 `--span warmup` is the debugging span named in plan.md; its numbers are never reported.
 """
@@ -10,7 +10,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from btcperp.statistic import _counts
+from stats import _counts
 
 import common as C
 

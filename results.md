@@ -20,7 +20,7 @@ so the repo's `Holdout` is untouched, and nothing here is evidence about the BTC
 
 Files: [`results-part1.json`](results-part1.json), [`results-part2.json`](results-part2.json),
 [`results-explore.json`](results-explore.json); code in this folder (`fetch.py`, `common.py`,
-`study.py`, `lp.py`, `explore.py`, `test_toxic.py`).
+`study.py`, `lp.py`, `explore.py`, `test_toxic.py`, and `stats.py` for the bootstrap).
 
 Sign convention: markout is the LP's PnL **before** the fee (adverse selection only), in bps of
 the swap's USDC notional. The LP's net PnL is markout + fee (about +5 bps).
@@ -259,20 +259,18 @@ column.
   inclusion, which a real LP would not always get.
 
 ```bash
-PYTHONPATH=src:docs/research/dex-toxic-flow python docs/research/dex-toxic-flow/fetch_basefee.py
-PYTHONPATH=src python docs/research/dex-toxic-flow/posthoc.py --out docs/research/dex-toxic-flow/results-posthoc.json
+python fetch_basefee.py
+python posthoc.py --out results-posthoc.json
 ```
 
 ## Reproduce
 
 ```bash
-cd docs/research/dex-toxic-flow
 python fetch.py                        # Binance zips, pool logs, tx senders (free archive RPC)
-cd ../../..
-PYTHONPATH=src python docs/research/dex-toxic-flow/study.py --out docs/research/dex-toxic-flow/results-part1.json
-PYTHONPATH=src python docs/research/dex-toxic-flow/lp.py --out docs/research/dex-toxic-flow/results-part2.json
-PYTHONPATH=src python docs/research/dex-toxic-flow/explore.py --out docs/research/dex-toxic-flow/results-explore.json
-PYTHONPATH=src python -m pytest -q docs/research/dex-toxic-flow/test_toxic.py
+python study.py --out results-part1.json
+python lp.py --out results-part2.json
+python explore.py --out results-explore.json
+python -m pytest -q test_toxic.py
 ```
 
 Seeds are fixed in the scripts. The raw data (`data/`) is gitignored.

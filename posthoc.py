@@ -1,7 +1,7 @@
 """Post-hoc checks on Part 2, written after the frozen verdict. Not in plan.md; they change
 nothing in `results-part2.json` or its verdict.
 
-    PYTHONPATH=src python docs/research/dex-toxic-flow/posthoc.py [--out FILE]
+    python posthoc.py [--out FILE]
 
 0. HEAD control: rebuild the frozen real rule and the 200 frozen placebos (same seed), and stop
    unless they give results-part2.json's numbers.

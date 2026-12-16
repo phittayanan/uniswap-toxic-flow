@@ -1,6 +1,6 @@
 """Part 2 — an LP that steps aside after a bot swap, against a passive LP (plan.md).
 
-    PYTHONPATH=src .venv/bin/python docs/research/dex-toxic-flow/lp.py [--span warmup|month] [--out FILE]
+    python lp.py [--span warmup|month] [--out FILE]
 
 Order of the run, as declared: the planted positive control first, then the real rule, the
 retail-trigger control and the random-trigger placebos.
@@ -11,7 +11,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from btcperp.statistic import _counts, _Spa
+from stats import _counts, _Spa
 
 import common as C
 
