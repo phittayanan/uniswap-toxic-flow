@@ -55,7 +55,7 @@ Every rule was frozen in [`plan.md`](plan.md) before any data was downloaded.
 | group | swaps | volume share | vw markout 60 s (bps) |
 |---|---:|---:|---:|
 | bot (private entry) | 35,367 | 22.7% | **−1.71** |
-| retail (public entry, ≤ 10 swaps) | 65,745 | 12.9% | **+5.83** |
+| retail (public entry, ≤ 10 swaps) | 65,745 | 12.9% | **+5.82** |
 | other (public entry, > 10 swaps) | 55,395 | 64.4% | **−9.51** |
 
 - **H1 fails.** Bot minus retail is −7.53 bps, 95% interval [−14.92, +1.80].
@@ -127,10 +127,20 @@ are fixed in the scripts, and the raw data in `data/` is not committed.
 | `stats.py` | stationary bootstrap and SPA |
 | `test_toxic.py` | synthetic tests of the accounting, labels and trigger windows |
 
-`plan.md` was first written inside a larger private research repository and is kept here
-unchanged. Its mentions of that repository's `Holdout` rule, `CONTEXT.md`, `btcperp.statistic`
-and BTC work do not apply here; `btcperp.statistic` is `stats.py`. The commit that froze the
-plan, made before any code or results, is in that repository's history, which is not public.
+## History
+
+The study was first run inside a larger private research repository. Its first five commits
+were moved here with their original messages and dates; only the folder changed (the files lived
+in a subfolder there, so their run instructions name other paths):
+
+1. 2026-12-11 23:20 +07:00: the plan is frozen (`plan.md` alone).
+2. 2026-12-12 00:59 +07:00: the code, then the results, in two commits.
+3. 2026-12-14: a wording fix in `results.md`, then the post-hoc checks.
+
+The last two commits made it run on its own here and fixed the review points.
+
+`plan.md` is kept unchanged. Its mentions of that repository's `Holdout` rule, `CONTEXT.md`,
+`btcperp.statistic` and BTC work do not apply here; `btcperp.statistic` is `stats.py`.
 
 ## How it was built
 

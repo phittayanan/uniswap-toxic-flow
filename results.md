@@ -2,7 +2,7 @@
 
 Uniswap v3 USDC/WETH 0.05% (`0x88e6…5640`), June 2025 (156,507 swaps in 152,076 transactions),
 priced against Binance 1 s `ETHUSDT / USDCUSDT` (no missing seconds). Every rule below was frozen
-in [`plan.md`](plan.md) before any data was downloaded (see the README on where that is recorded);
+in [`plan.md`](plan.md) before any data was downloaded (it is this repository's first commit);
 the warm-up week was used only to debug the code and no number from it is reported.
 
 **Bottom line.**
@@ -31,7 +31,7 @@ cancelled the 5 bps fee and the LP broke even.
 | group (frozen rule) | swaps | volume share | vw markout 0 s | 12 s | **60 s** | 300 s | mean 60 s | median 60 s |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **bot** — private entry | 35,367 | 22.7% | −0.56 | −1.19 | **−1.71** | −2.23 | −1.33 | −2.20 |
-| **retail** — public entry, ≤ 10 swaps | 65,745 | 12.9% | +5.39 | +5.05 | **+5.83** | +6.14 | −0.12 | −0.37 |
+| **retail** — public entry, ≤ 10 swaps | 65,745 | 12.9% | +5.39 | +5.04 | **+5.82** | +6.14 | −0.12 | −0.37 |
 | **other** — public entry, > 10 swaps | 55,395 | 64.4% | −10.31 | −10.36 | **−9.51** | −9.98 | −4.96 | −4.62 |
 
 (vw = volume-weighted. One bot swap with `amount0 = 0` is left out of the bot mean and median,
@@ -96,7 +96,7 @@ Reported beside H1, deciding nothing:
 | control / test | result |
 |---|---|
 | Positive control (planted look-ahead), run first | SPA p = 0.001: **rejects**, so the test has power |
-| Real rule, Hansen SPA on mean Δ | p = 0.002 (best column: pull 60 s) |
+| Real rule, Hansen SPA on mean Δ | p = 0.002 (largest mean Δ: pull 60 s; largest studentised z: pull 300 s) |
 | Real rule, SPA on Sharpe Δ (`stats._Spa`, deciding nothing) | p = 0.023 |
 | Retail-trigger control | SPA p < 0.001: **also rejects** |
 | Random-trigger placebos (200, same count per hour) | best Δ: median 5.71, 95th pct 9.54 $/h; real 8.68 beats **86.5%** |
